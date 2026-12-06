@@ -5,6 +5,38 @@ and get a submitted application back: a resume and cover letter built only from 
 verified profile, the form filled in your own signed-in Chrome, and the result written to a
 local ledger. If the form asks something only you can answer, the bot stops and asks you.
 
+## At a glance
+
+![Architecture](docs/architecture.svg)
+
+**What it is.** A Python kit + Hermes skill: a job link posted in Discord with the bot mentioned becomes a resume and cover letter built only from your verified profile, a form filled in your own Chrome and submitted, and a ledger row recording SUBMITTED or PARKED.
+
+**Who it's for.** People who already run Hermes with its Discord gateway and Chrome, and want to apply with their own profile, templates and model choices. Not a hosted service.
+
+**How to run it.**
+
+```bash
+git clone https://github.com/mwaxman1/hermes-job-drop.git
+cd hermes-job-drop && bash install.sh
+python3 -m pip install --user pyyaml
+python3 ~/.hermes/skills/hermes-job-drop/scripts/ingest_profile.py ~/path/to/your-resumes   # then review the draft once
+python3 ~/.hermes/skills/hermes-job-drop/scripts/config.py --doctor                          # after filling the six model slots
+python3 -m pip install pytest pyyaml pypdf && python3 -m pytest tests -q                      # the checks
+```
+
+Then post a job link in Discord and mention the bot; it replies in a thread with SUBMITTED, PARKED, DUPLICATE or FAILED. Details: [Run it](#run-it), [INSTALL.md](INSTALL.md).
+
+**Deliberately not built.**
+- A standalone CDP browser driver (`scripts/chrome_cdp.py`) — planned; form driving uses the Hermes Chrome tools.
+- A new bot, token or hosted service — the kit reuses Hermes' Discord gateway and runs on your machine.
+- Hand-written per-ATS selectors — the browser model reads each form from a screenshot and the DOM.
+- Bundled personal data or a default model — `examples/` are synthetic; every one of the six model slots is yours to fill.
+- A "may I submit?" approval prompt — submit is the default (`SKILL.md` rule 2); the run only stops to park.
+
+### Verified locally — 2026-12-06
+- CI (`.github/workflows`) declares Python 3.12 and `pip install pytest pyyaml pypdf`.
+- Locally, in a fresh venv: `python -m pytest -q` → `78 passed in 18.19s`. No test changes were needed.
+
 ## Problem
 
 Applying for jobs is the same 40 minutes repeated: read the posting, re-order the resume, write

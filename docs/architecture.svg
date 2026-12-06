@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0   0   1200   760" role="img" font-family="Helvetica, Arial, sans-serif">
+  <title>hermes-job-drop architecture</title>
+  <desc>A job link posted in Discord with the bot mentioned reaches the Hermes Discord gateway and the hermes-job-drop SKILL.md procedure. Six engine stages in scripts/ record states in a SQLite ledger: ledger.py add, jd_extract.py, build_resume.py, build_cover_letter.py, fill the form, submit and confirm. A PARKED box and an amber You box show where the human is asked. A shared foundation of profile, models, templates and installer sits below, and a dashed box lists what is deliberately not built.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#5b6b7c"/>
+    </marker>
+    <marker id="arrow-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#8a6d00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="23" font-weight="bold" fill="#1b1b1b">hermes-job-drop — architecture</text>
+  <text x="40" y="66" font-size="12.5" fill="#555555">A job link in Discord becomes a submitted application — or an honest PARKED question.</text>
+
+  <!-- Band A: trigger and the human -->
+  <text x="40" y="96" font-size="10" letter-spacing="1.4" fill="#6b7785">TRIGGER AND THE HUMAN</text>
+
+  <rect x="40" y="108" width="280" height="76" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="52" y="132" font-size="11.5" font-weight="bold" fill="#16324f">Discord message</text>
+  <text x="52" y="150" font-size="9.5" fill="#33475b">job link + note, bot mentioned</text>
+
+  <line x1="322" y1="146" x2="350" y2="146" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <rect x="356" y="108" width="280" height="76" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="368" y="132" font-size="11.5" font-weight="bold" fill="#16324f">Hermes Discord gateway</text>
+  <text x="368" y="150" font-size="9.5" fill="#33475b">already yours — no new bot or token</text>
+
+  <line x1="638" y1="146" x2="666" y2="146" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <rect x="672" y="108" width="228" height="76" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="684" y="132" font-size="11.5" font-weight="bold" fill="#16324f">hermes-job-drop/SKILL.md</text>
+  <text x="684" y="150" font-size="9.5" fill="#33475b">the procedure: 8 rules</text>
+
+  <rect x="952" y="100" width="208" height="92" rx="8" fill="#fff4d6" stroke="#c8961f"/>
+  <text x="968" y="120" font-size="13" font-weight="bold" fill="#7a5a00">You</text>
+  <text x="968" y="138" font-size="10" fill="#6b5200">review the profile draft once</text>
+  <text x="968" y="152" font-size="10" fill="#6b5200">answer a PARKED question</text>
+  <text x="968" y="166" font-size="10" fill="#6b5200">confirm any purchase, agreement</text>
+  <text x="968" y="180" font-size="10" fill="#6b5200">or send (SKILL.md rule 7)</text>
+
+  <!-- SKILL.md down into the engine -->
+  <line x1="786" y1="184" x2="786" y2="202" stroke="#5b6b7c" stroke-width="1.3"/>
+  <line x1="786" y1="202" x2="120" y2="202" stroke="#5b6b7c" stroke-width="1.3"/>
+  <line x1="120" y1="202" x2="120" y2="236" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- Band B: engine -->
+  <text x="1160" y="224" font-size="10" letter-spacing="1.4" fill="#6b7785" text-anchor="end">ENGINE · scripts/ · ONE DROP AT A TIME</text>
+
+  <rect x="40" y="240" width="160" height="84" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="52" y="262" font-size="11" font-weight="bold" fill="#16324f">ledger.py add</text>
+  <text x="52" y="280" font-size="9.5" fill="#33475b">dedupe by URL key →</text>
+  <text x="52" y="293" font-size="9.5" fill="#33475b">new · duplicate · resumed</text>
+
+  <line x1="202" y1="282" x2="228" y2="282" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <rect x="232" y="240" width="160" height="84" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="244" y="262" font-size="11" font-weight="bold" fill="#16324f">jd_extract.py</text>
+  <text x="244" y="280" font-size="9.5" fill="#33475b">→ jd.json: title,</text>
+  <text x="244" y="293" font-size="9.5" fill="#33475b">company, description,</text>
+  <text x="244" y="306" font-size="9.5" fill="#33475b">ats, apply_url</text>
+
+  <line x1="394" y1="282" x2="420" y2="282" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <rect x="424" y="240" width="160" height="84" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="436" y="262" font-size="11" font-weight="bold" fill="#16324f">build_resume.py</text>
+  <text x="436" y="280" font-size="9.5" fill="#33475b">resume slot picks</text>
+  <text x="436" y="293" font-size="9.5" fill="#33475b">verified bullets →</text>
+  <text x="436" y="306" font-size="9.5" fill="#33475b">resume.pdf</text>
+
+  <line x1="586" y1="282" x2="612" y2="282" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <rect x="616" y="240" width="160" height="84" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="628" y="262" font-size="11" font-weight="bold" fill="#16324f">build_cover_letter.py</text>
+  <text x="628" y="280" font-size="9.5" fill="#33475b">cover_letter slot;</text>
+  <text x="628" y="293" font-size="9.5" fill="#33475b">gates: 250–400 words,</text>
+  <text x="628" y="306" font-size="9.5" fill="#33475b">3–5 paragraphs</text>
+
+  <line x1="778" y1="282" x2="804" y2="282" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <rect x="808" y="240" width="160" height="84" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="820" y="262" font-size="11" font-weight="bold" fill="#16324f">Fill the form</text>
+  <text x="820" y="280" font-size="9.5" fill="#33475b">Hermes Chrome tools in</text>
+  <text x="820" y="293" font-size="9.5" fill="#33475b">your signed-in Chrome;</text>
+  <text x="820" y="306" font-size="9.5" fill="#33475b">field_matching.py</text>
+  <text x="820" y="319" font-size="9.5" fill="#33475b">grounds each answer</text>
+
+  <line x1="970" y1="282" x2="996" y2="282" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <rect x="1000" y="240" width="160" height="84" rx="8" fill="#eef4fb" stroke="#8fb0d4"/>
+  <text x="1012" y="262" font-size="11" font-weight="bold" fill="#16324f">Submit and confirm</text>
+  <text x="1012" y="280" font-size="9.5" fill="#33475b">confirmation text or</text>
+  <text x="1012" y="293" font-size="9.5" fill="#33475b">URL required</text>
+
+  <!-- state chips -->
+  <rect x="68" y="334" width="104" height="18" rx="9" fill="#e6edf6" stroke="#b9cbe0"/>
+  <text x="120" y="347" font-size="9" font-family="Menlo, Consolas, monospace" fill="#34506e" text-anchor="middle">received</text>
+  <rect x="260" y="334" width="104" height="18" rx="9" fill="#e6edf6" stroke="#b9cbe0"/>
+  <text x="312" y="347" font-size="9" font-family="Menlo, Consolas, monospace" fill="#34506e" text-anchor="middle">resolving</text>
+  <rect x="452" y="334" width="104" height="18" rx="9" fill="#e6edf6" stroke="#b9cbe0"/>
+  <text x="504" y="347" font-size="9" font-family="Menlo, Consolas, monospace" fill="#34506e" text-anchor="middle">resolving</text>
+  <rect x="644" y="334" width="104" height="18" rx="9" fill="#e6edf6" stroke="#b9cbe0"/>
+  <text x="696" y="347" font-size="9" font-family="Menlo, Consolas, monospace" fill="#34506e" text-anchor="middle">documents_ready</text>
+  <rect x="836" y="334" width="104" height="18" rx="9" fill="#e6edf6" stroke="#b9cbe0"/>
+  <text x="888" y="347" font-size="9" font-family="Menlo, Consolas, monospace" fill="#34506e" text-anchor="middle">filling</text>
+  <rect x="1028" y="334" width="104" height="18" rx="9" fill="#e6edf6" stroke="#b9cbe0"/>
+  <text x="1080" y="347" font-size="9" font-family="Menlo, Consolas, monospace" fill="#34506e" text-anchor="middle">submitted</text>
+
+  <text x="1000" y="372" font-size="9" font-style="italic" fill="#666666">Submit is the default —</text>
+  <text x="1000" y="384" font-size="9" font-style="italic" fill="#666666">no approval prompt</text>
+  <text x="1000" y="396" font-size="9" font-style="italic" fill="#666666">before it (SKILL.md rule 2)</text>
+
+  <!-- ledger and park -->
+  <rect x="40" y="392" width="728" height="54" rx="8" fill="#f2f4f6" stroke="#b7bec7"/>
+  <text x="52" y="412" font-size="10.5" font-weight="bold" fill="#2d3740">ledger.db (SQLite) · ledger.py report → Discord thread</text>
+  <text x="52" y="430" font-size="9.5" fill="#3d4852">drops · submissions · events — the only record of what happened; the ledger wins</text>
+
+  <line x1="950" y1="324" x2="950" y2="388" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="816" y1="392" x2="816" y2="328" stroke="#8a6d00" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arrow-warm)"/>
+
+  <rect x="808" y="392" width="160" height="64" rx="8" fill="#fff4d6" stroke="#c8961f"/>
+  <text x="820" y="410" font-size="10.5" font-weight="bold" fill="#7a5a00">PARKED</text>
+  <text x="820" y="426" font-size="9" fill="#6b5200">required field, no</text>
+  <text x="820" y="438" font-size="9" fill="#6b5200">grounded answer → do</text>
+  <text x="820" y="450" font-size="9" fill="#6b5200">not submit; ask in Discord.</text>
+  <text x="888" y="474" font-size="9" font-style="italic" fill="#8a6d00" text-anchor="middle">you answer → resume</text>
+
+  <!-- You ↔ PARKED -->
+  <line x1="1160" y1="146" x2="1184" y2="146" stroke="#8a6d00" stroke-width="1.3"/>
+  <line x1="1184" y1="146" x2="1184" y2="424" stroke="#8a6d00" stroke-width="1.3"/>
+  <line x1="1184" y1="424" x2="972" y2="424" stroke="#8a6d00" stroke-width="1.3" marker-end="url(#arrow-warm)"/>
+  <text transform="translate(1166   285) rotate(90)" font-size="8.5" fill="#8a6d00" text-anchor="middle">asks you · you answer</text>
+
+  <!-- Band C: shared foundation -->
+  <text x="40" y="474" font-size="10" letter-spacing="1.4" fill="#6b7785">SHARED FOUNDATION</text>
+
+  <rect x="40" y="486" width="270" height="96" rx="8" fill="#f3f8f1" stroke="#a8c6a0"/>
+  <text x="52" y="506" font-size="11" font-weight="bold" fill="#1f3d1a">profile.py</text>
+  <text x="52" y="524" font-size="9.5" fill="#33475b">~/.hermes/jobdrop/profile.yaml —</text>
+  <text x="52" y="537" font-size="9.5" fill="#33475b">the only source of claims; drafted</text>
+  <text x="52" y="550" font-size="9.5" fill="#33475b">by ingest_profile.py; you review</text>
+  <text x="52" y="563" font-size="9.5" fill="#33475b">the draft once.</text>
+
+  <rect x="330" y="486" width="270" height="96" rx="8" fill="#f3f8f1" stroke="#a8c6a0"/>
+  <text x="342" y="506" font-size="11" font-weight="bold" fill="#1f3d1a">llm.py</text>
+  <text x="342" y="524" font-size="9.5" fill="#33475b">the only place a model is called;</text>
+  <text x="342" y="537" font-size="9.5" fill="#33475b">config.yaml names six slots, one</text>
+  <text x="342" y="550" font-size="9.5" fill="#33475b">model each; config.py --doctor</text>
+  <text x="342" y="563" font-size="9.5" fill="#33475b">checks keys and endpoints.</text>
+
+  <rect x="620" y="486" width="270" height="96" rx="8" fill="#f3f8f1" stroke="#a8c6a0"/>
+  <text x="632" y="506" font-size="11" font-weight="bold" fill="#1f3d1a">templates/</text>
+  <text x="632" y="524" font-size="9.5" fill="#33475b">resume.html + cover_letter.md →</text>
+  <text x="632" y="537" font-size="9.5" fill="#33475b">headless Chrome PDF (throwaway</text>
+  <text x="632" y="550" font-size="9.5" fill="#33475b">profile, hard timeout), WeasyPrint</text>
+  <text x="632" y="563" font-size="9.5" fill="#33475b">fallback.</text>
+
+  <rect x="910" y="486" width="270" height="96" rx="8" fill="#f3f8f1" stroke="#a8c6a0"/>
+  <text x="922" y="506" font-size="11" font-weight="bold" fill="#1f3d1a">install.py · install.sh</text>
+  <text x="922" y="524" font-size="9.5" fill="#33475b">→ ~/.hermes/skills/hermes-job-drop/</text>
+  <text x="922" y="537" font-size="9.5" fill="#33475b">and ~/.hermes/jobdrop/</text>
+  <text x="922" y="550" font-size="9.5" fill="#33475b">install.py --audit-user-data keeps</text>
+  <text x="922" y="563" font-size="9.5" fill="#33475b">your data out of git repos.</text>
+
+  <!-- You review once -->
+  <line x1="1000" y1="100" x2="1000" y2="80" stroke="#8a6d00" stroke-width="1.3"/>
+  <line x1="1000" y1="80" x2="26" y2="80" stroke="#8a6d00" stroke-width="1.3"/>
+  <line x1="26" y1="80" x2="26" y2="534" stroke="#8a6d00" stroke-width="1.3"/>
+  <line x1="26" y1="534" x2="36" y2="534" stroke="#8a6d00" stroke-width="1.3" marker-end="url(#arrow-warm)"/>
+  <text transform="translate(14 320) rotate(90)" font-size="8.5" font-style="italic" fill="#8a6d00" text-anchor="middle">you review the profile draft once</text>
+
+  <!-- Band D: deliberately not built -->
+  <rect x="40" y="596" width="1140" height="148" rx="8" fill="#fbfbfb" stroke="#a8a8a8" stroke-dasharray="6 4"/>
+  <text x="56" y="618" font-size="10.5" font-weight="bold" fill="#555555">DELIBERATELY NOT BUILT</text>
+  <text x="56" y="640" font-size="9.5" fill="#555555">- scripts/chrome_cdp.py — a standalone CDP fallback driver (planned, not built)</text>
+  <text x="56" y="658" font-size="9.5" fill="#555555">- no second bot token or polling cron — the kit reuses your Hermes Discord gateway</text>
+  <text x="56" y="676" font-size="9.5" fill="#555555">- no hand-written per-ATS selectors — the browser model reads each form (screenshot + DOM)</text>
+  <text x="56" y="694" font-size="9.5" fill="#555555">- no bundled personal data and no default model — examples/ are synthetic; you fill six slots</text>
+  <text x="56" y="712" font-size="9.5" fill="#555555">- no “may I submit?” approval prompt — submit is the default; the run only stops to park</text>
+  <text x="56" y="730" font-size="9.5" fill="#555555">- nothing hosted — profile, documents and ledger stay in ~/.hermes/jobdrop/ on your machine</text>
+</svg>
